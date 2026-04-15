@@ -1,0 +1,122 @@
+import java.util.*;
+
+class Book {
+    int id;
+    String title;
+    String author;
+    boolean isIssued;
+
+    Book(int id, String title, String author) {
+        this.id = id;
+        this.title = title;
+        this.author = author;
+        this.isIssued = false;
+    }
+}
+
+class User {
+    int id;
+    String name;
+
+    User(int id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+}
+
+class Library {
+    ArrayList<Book> books = new ArrayList<>();
+
+    void addBook(Book b) {
+        books.add(b);
+    }
+
+    void displayBooks() {
+        System.out.println("\nID | Title | Author | Issued");
+        for (Book b : books) {
+            System.out.println(b.id + " | " + b.title + " | " + b.author + " | " + b.isIssued);
+        }
+    }
+
+    void issueBook(int id) {
+        for (Book b : books) {
+            if (b.id == id) {
+                if (!b.isIssued) {
+                    b.isIssued = true;
+                    System.out.println("Book Issued Successfully!");
+                } else {
+                    System.out.println("Book Already Issued!");
+                }
+                return;
+            }
+        }
+        System.out.println("Book Not Found!");
+    }
+
+    void returnBook(int id) {
+        for (Book b : books) {
+            if (b.id == id) {
+                if (b.isIssued) {
+                    b.isIssued = false;
+                    System.out.println("Book Returned Successfully!");
+                } else {
+                    System.out.println("Book Was Not Issued!");
+                }
+                return;
+            }
+        }
+        System.out.println("Book Not Found!");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Library lib = new Library();
+
+        // Adding sample books
+        lib.addBook(new Book(1, "Java Basics", "James"));
+        lib.addBook(new Book(2, "OOP Concepts", "Bjarne"));
+        lib.addBook(new Book(3, "Data Structures", "Mark"));
+
+        int choice;
+
+        do {
+            System.out.println("\n===== Library Menu =====");
+            System.out.println("1. Display Books");
+            System.out.println("2. Issue Book");
+            System.out.println("3. Return Book");
+            System.out.println("4. Exit");
+            System.out.print("Enter choice: ");
+            choice = sc.nextInt();
+
+            switch (choice) {
+                case 1:
+                    lib.displayBooks();
+                    break;
+
+                case 2:
+                    System.out.print("Enter Book ID to issue: ");
+                    int issueId = sc.nextInt();
+                    lib.issueBook(issueId);
+                    break;
+
+                case 3:
+                    System.out.print("Enter Book ID to return: ");
+                    int returnId = sc.nextInt();
+                    lib.returnBook(returnId);
+                    break;
+
+                case 4:
+                    System.out.println("Thank you!");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice!");
+            }
+
+        } while (choice != 4);
+
+        sc.close();
+    }
+}
